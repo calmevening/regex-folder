@@ -14,9 +14,10 @@ if os.path.isdir(dir): #directory valid
         for list in i: #in the file list,
             with open (os.path.join(dir, list), encoding="utf8") as matchfile:#open file
                 for match in re.finditer(regstr, matchfile.read()): #match regex
-                    with open("output.txt", "a") as myfile:
+                    with open("output.txt", "a", encoding="utf8") as myfile:
                         myfile.write(match.group(0) + '\n') #print to txt
                     matchfile.close()
 else:
     print("Folder path not valid.")
 #repeat
+
